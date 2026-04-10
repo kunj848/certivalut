@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Register | Certificate Verification System</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .animated-bg {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -1;
+      overflow: hidden;
+    }
+
+    .animated-bg canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    .floating-shapes {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    .shape {
+      position: absolute;
+      opacity: 0.1;
+      border-radius: 50%;
+    }
+
+    .shape-1 {
+      width: 200px;
+      height: 200px;
+      background: #4F46E5;
+      top: 10%;
+      left: 10%;
+      animation: float-shape1 15s ease-in-out infinite;
+    }
+
+    .shape-2 {
+      width: 150px;
+      height: 150px;
+      background: #f59e0b;
+      top: 60%;
+      right: 10%;
+      animation: float-shape2 18s ease-in-out infinite;
+    }
+
+    .shape-3 {
+      width: 180px;
+      height: 180px;
+      background: #16a34a;
+      bottom: 10%;
+      left: 50%;
+      animation: float-shape3 20s ease-in-out infinite;
+    }
+
+    @keyframes float-shape1 {
+
+      0%,
+      100% {
+        transform: translate(0, 0) rotate(0deg) scale(1);
+      }
+
+      25% {
+        transform: translate(30px, -40px) rotate(90deg) scale(1.1);
+      }
+
+      50% {
+        transform: translate(0, -80px) rotate(180deg) scale(1);
+      }
+
+      75% {
+        transform: translate(-30px, -40px) rotate(270deg) scale(0.9);
+      }
+    }
+
+    @keyframes float-shape2 {
+
+      0%,
+      100% {
+        transform: translateY(0) scaleY(1) rotate(0deg);
+      }
+
+      25% {
+        transform: translateY(-50px) scaleY(1.2) rotate(45deg);
+      }
+
+      50% {
+        transform: translateY(0) scaleY(1) rotate(90deg);
+      }
+
+      75% {
+        transform: translateY(50px) scaleY(0.8) rotate(135deg);
+      }
+    }
+
+    @keyframes float-shape3 {
+
+      0%,
+      100% {
+        transform: translate(0, 0) scale(1);
+      }
+
+      25% {
+        transform: translate(40px, -30px) scale(0.8);
+      }
+
+      50% {
+        transform: translate(0, -60px) scale(1.2);
+      }
+
+      75% {
+        transform: translate(-40px, -30px) scale(0.9);
+      }
+    }
+
+    .container {
+      perspective: 1200px;
+      transform-style: preserve-3d;
+    }
+
+    .form-panel {
+      transform: translateZ(50px);
+      transition: transform 0.3s ease;
+    }
+
+    .form-panel:hover {
+      transform: translateZ(100px) rotateX(2deg) rotateY(-2deg);
+    }
+
+    .form-group input,
+    .form-group select {
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      position: relative;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus {
+      transform: translateY(-2px) scale(1.01);
+      box-shadow: 0 0 20px rgba(79, 70, 229, 0.3);
+    }
+
+    .form-group input.error,
+    .form-group select.error {
+      border-color: #dc2626 !important;
+      animation: shake 0.4s;
+    }
+
+    .form-group input.success,
+    .form-group select.success {
+      border-color: #16a34a !important;
+    }
+
+    @keyframes shake {
+
+      0%,
+      100% {
+        transform: translateX(0);
+      }
+
+      25% {
+        transform: translateX(-5px);
+      }
+
+      75% {
+        transform: translateX(5px);
+      }
+    }
+
+    .error-message {
+      color: #dc2626;
+      font-size: 0.75rem;
+      margin-top: 0.3rem;
+      display: none;
+      animation: slideIn 0.3s ease;
+    }
+
+    .error-message.show {
+      display: block;
+    }
+
+    @keyframes slideIn {
+      from {
+        opacity: 0;
+        transform: translateY(-5px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .success-message {
+      color: #ffffff;
+      font-size: 0.75rem;
+      margin-top: 0.3rem;
+      display: none;
+      animation: slideIn 0.3s ease;
+    }
+
+    .success-message.show {
+      display: block;
+    }
+
+    button[type="submit"] {
+      perspective: 1000px;
+      transform-style: preserve-3d;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    button[type="submit"]:hover {
+      transform: translateY(-4px) translateZ(20px) rotateX(5deg);
+    }
+
+    button[type="submit"]:active {
+      transform: translateY(0) translateZ(0) rotateX(0deg);
+    }
+
+    .form-group {
+      position: relative;
+      animation: slideInUp 0.5s ease forwards;
+    }
+
+    .form-group:nth-child(1) {
+      animation-delay: 0.1s;
+      opacity: 0;
+    }
+
+    .form-group:nth-child(2) {
+      animation-delay: 0.2s;
+      opacity: 0;
+    }
+
+    .form-group:nth-child(3) {
+      animation-delay: 0.3s;
+      opacity: 0;
+    }
+
+    .form-group:nth-child(4) {
+      animation-delay: 0.4s;
+      opacity: 0;
+    }
+
+    @keyframes slideInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .info-panel {
+      transform: translateZ(-50px);
+    }
+
+    .password-wrapper {
+      position: relative;
+    }
+
+    .password-wrapper input {
+      padding-right: 40px;
+      width: 100%;
+      box-sizing: border-box;
+    }
+
+    .toggle-password {
+      position: absolute;
+      right: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      cursor: pointer;
+      color: #6b7280;
+      font-size: 1.1rem;
+      transition: color 0.3s ease;
+    }
+
+    .toggle-password:hover {
+      color: #4F46E5;
+    }
+  </style>
+</head>
+
+<body class="register-page">
+
+  <div class="animated-bg">
+    <canvas id="animationCanvas"></canvas>
+  </div>
+
+  <div class="floating-shapes">
+    <div class="shape shape-1"></div>
+    <div class="shape shape-2"></div>
+    <div class="shape shape-3"></div>
+  </div>
+
+  <div class="container glass">
+
+    <!-- LEFT PANEL -->
+    <div class="info-panel">
+      <span class="tag-chip">Certificate Verification System</span>
+      <h1>Join the platform trusted by institutions</h1>
+      <p class="tagline">Create your account to issue and manage certificates securely.</p>
+      <ul>
+        <li data-text="Secure role-based authentication"></li>
+        <li data-text="Issue & manage certificates effortlessly"></li>
+        <li data-text="Trusted by leading institutions"></li>
+      </ul>
+      <p class="bottom-text">Already have an account?</p>
+      <a href="login.html" class="login-link">Sign in here</a>
+    </div>
+
+    <!-- RIGHT FORM PANEL -->
+    <div class="form-panel">
+      <form class="register-form" id="registrationForm">
+        <h2>Create Account</h2>
+        <p class="sub">Fill in the details below to get started for free.</p>
+
+        <div class="form-group">
+          <label>Full Name</label>
+          <input type="text" id="fullName" name="fullName" placeholder="Enter your full name" required>
+          <div class="error-message" id="fullNameError"></div>
+          <div class="success-message" id="fullNameSuccess">✓ Name looks good</div>
+        </div>
+
+        <div class="form-group">
+          <label>Email Address</label>
+          <input type="email" id="email" name="email" placeholder="you@example.com" required>
+          <div class="error-message" id="emailError"></div>
+          <div class="success-message" id="emailSuccess">✓ Email is valid</div>
+        </div>
+
+        <div class="grid-2">
+          <div class="form-group">
+            <label>Password</label>
+            <div class="password-wrapper">
+              <input type="password" id="password" name="password" placeholder="Create a password" required>
+              <span class="toggle-password" onclick="togglePassword('password')">👁</span>
+            </div>
+            <div class="error-message" id="passwordError"></div>
+            <div class="success-message" id="passwordSuccess">✓ Password is strong</div>
+          </div>
+          <div class="form-group">
+            <label>Confirm Password</label>
+            <div class="password-wrapper">
+              <input type="password" id="confirmPassword" name="confirmPassword" placeholder="Confirm password"
+                required>
+              <span class="toggle-password" onclick="togglePassword('confirmPassword')">👁</span>
+            </div>
+            <div class="error-message" id="confirmPasswordError"></div>
+            <div class="success-message" id="confirmPasswordSuccess">✓ Passwords match</div>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Select Role</label>
+          <select id="role" name="role" required>
+            <option value="">Choose your role</option>
+            <option value="admin">Admin</option>
+            <option value="user">User</option>
+            <option value="issuer">Issuer</option>
+          </select>
+          <div class="error-message" id="roleError"></div>
+          <div class="success-message" id="roleSuccess">✓ Role selected</div>
+        </div>
+
+        <button type="submit">Create my account →</button>
+
+        <div class="extra">
+          Already registered? <a href="login.html">Sign in</a>
+        </div>
+      </form>
+    </div>
+
+  </div>
+
+  <script>
+    // Canvas Animation
+    const canvas = document.getElementById('animationCanvas');
+    const ctx = canvas.getContext('2d');
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+
+    resizeCanvas();
+    window.addEventListener('resize', resizeCanvas);
+
+    const particles = [];
+
+    class Particle {
+      constructor(x, y, vx, vy, size, color) {
+        this.x = x;
+        this.y = y;
+        this.vx = vx;
+        this.vy = vy;
+        this.size = size;
+        this.color = color;
+        this.alpha = 0.5;
+      }
+
+      update() {
+        this.x += this.vx;
+        this.y += this.vy;
+
+        if (this.x < 0 || this.x > canvas.width) this.vx *= -1;
+        if (this.y < 0 || this.y > canvas.height) this.vy *= -1;
+
+        this.alpha -= 0.001;
+      }
+
+      draw() {
+        ctx.fillStyle = this.color.replace(')', ', ' + this.alpha + ')').replace('rgb(', 'rgba(');
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+
+    function createParticles() {
+      for (let i = 0; i < 3; i++) {
+        const x = Math.random() * canvas.width;
+        const y = Math.random() * canvas.height;
+        const vx = (Math.random() - 0.5) * 2;
+        const vy = (Math.random() - 0.5) * 2;
+        const size = Math.random() * 3 + 2;
+        const colors = ['rgb(79, 70, 229)', 'rgb(245, 158, 11)', 'rgb(22, 163, 74)'];
+        const color = colors[Math.floor(Math.random() * colors.length)];
+
+        particles.push(new Particle(x, y, vx, vy, size, color));
+      }
+    }
+
+    function drawConnections() {
+      for (let i = 0; i < particles.length; i++) {
+        for (let j = i + 1; j < particles.length; j++) {
+          const dx = particles[i].x - particles[j].x;
+          const dy = particles[i].y - particles[j].y;
+          const distance = Math.sqrt(dx * dx + dy * dy);
+
+          if (distance < 150) {
+            ctx.strokeStyle = 'rgba(79, 70, 229, ' + (0.1 * (1 - distance / 150)) + ')';
+            ctx.lineWidth = 1;
+            ctx.beginPath();
+            ctx.moveTo(particles[i].x, particles[i].y);
+            ctx.lineTo(particles[j].x, particles[j].y);
+            ctx.stroke();
+          }
+        }
+      }
+    }
+
+    function animate() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      if (Math.random() < 0.03) {
+        createParticles();
+      }
+
+      particles.forEach(particle => {
+        particle.update();
+        particle.draw();
+      });
+
+      particles.forEach(p => p.alpha > 0 || particles.splice(particles.indexOf(p), 1));
+
+      drawConnections();
+      requestAnimationFrame(animate);
+    }
+
+    animate();
+
+    // Form Validation
+    const form = document.getElementById('registrationForm');
+    const fullNameInput = document.getElementById('fullName');
+    const emailInput = document.getElementById('email');
+    const passwordInput = document.getElementById('password');
+    const confirmPasswordInput = document.getElementById('confirmPassword');
+    const roleSelect = document.getElementById('role');
+
+    function validateFullName(value) {
+      const nameRegex = /^[a-zA-Z\s]{3,}$/;
+      return nameRegex.test(value);
+    }
+
+    function validateEmail(value) {
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      return emailRegex.test(value);
+    }
+
+    function validatePassword(value) {
+      return value.length >= 8;
+    }
+
+    function validatePasswordsMatch(pwd1, pwd2) {
+      return pwd1 === pwd2 && pwd1.length > 0;
+    }
+
+    function togglePassword(inputId) {
+      const input = document.getElementById(inputId);
+      if (input.type === 'password') {
+        input.type = 'text';
+      } else {
+        input.type = 'password';
+      }
+    }
+
+    function showError(input, message) {
+      const errorElement = document.getElementById(input.id + 'Error');
+      const successElement = document.getElementById(input.id + 'Success');
+
+      input.classList.add('error');
+      input.classList.remove('success');
+      errorElement.textContent = message;
+      errorElement.classList.add('show');
+      if (successElement) successElement.classList.remove('show');
+    }
+
+    function showSuccess(input) {
+      const errorElement = document.getElementById(input.id + 'Error');
+      const successElement = document.getElementById(input.id + 'Success');
+
+      input.classList.remove('error');
+      input.classList.add('success');
+      errorElement.classList.remove('show');
+      if (successElement) successElement.classList.add('show');
+    }
+
+    fullNameInput.addEventListener('blur', () => {
+      if (!validateFullName(fullNameInput.value)) {
+        showError(fullNameInput, 'Name must be at least 3 characters and contain only letters');
+      } else {
+        showSuccess(fullNameInput);
+      }
+    });
+
+    emailInput.addEventListener('blur', () => {
+      if (!validateEmail(emailInput.value)) {
+        showError(emailInput, 'Please enter a valid email address');
+      } else {
+        showSuccess(emailInput);
+      }
+    });
+
+    passwordInput.addEventListener('blur', () => {
+      if (!validatePassword(passwordInput.value)) {
+        showError(passwordInput, 'Password must be at least 8 characters');
+      } else {
+        showSuccess(passwordInput);
+      }
+    });
+
+    confirmPasswordInput.addEventListener('blur', () => {
+      if (!validatePasswordsMatch(passwordInput.value, confirmPasswordInput.value)) {
+        showError(confirmPasswordInput, 'Passwords do not match');
+      } else {
+        showSuccess(confirmPasswordInput);
+      }
+    });
+
+    roleSelect.addEventListener('change', () => {
+      if (roleSelect.value === '') {
+        showError(roleSelect, 'Please select a role');
+      } else {
+        showSuccess(roleSelect);
+      }
+    });
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+
+      const fullName = document.getElementById("fullName").value;
+      const email = document.getElementById("email").value;
+      const password = document.getElementById("password").value;
+      const role = document.getElementById("role").value;
+
+      try {
+        const response = await fetch("http://localhost:5000/api/auth/register", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify({
+            fullName,
+            email,
+            password,
+            role
+          })
+        });
+
+        const data = await response.json();
+
+        if (response.ok) {
+          alert("Registration Successful! Your User ID: " + data.userId);
+          window.location.href = "login.html";
+        } else {
+          alert(data.message || "Registration Failed");
+        }
+
+      } catch (error) {
+        console.error(error);
+        alert("Server Error");
+      }
+    });
+  </script>
+</body>
+
+</html>

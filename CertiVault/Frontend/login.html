@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login | Certificate Verification System</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .animated-bg {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -1;
+      overflow: hidden;
+    }
+
+    .animated-bg canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    .floating-shapes {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    .shape {
+      position: absolute;
+      opacity: 0.12;
+      border-radius: 50%;
+    }
+
+    .shape-1 {
+      width: 250px;
+      height: 250px;
+      background: #4F46E5;
+      top: 5%;
+      left: 5%;
+      animation: float-shape1 18s ease-in-out infinite;
+    }
+
+    .shape-2 {
+      width: 180px;
+      height: 180px;
+      background: #f59e0b;
+      bottom: 15%;
+      right: 10%;
+      animation: float-shape2 20s ease-in-out infinite;
+    }
+
+    @keyframes float-shape1 {
+
+      0%,
+      100% {
+        transform: translate(0, 0) rotate(0deg) scale(1);
+      }
+
+      25% {
+        transform: translate(40px, -50px) rotate(90deg) scale(1.1);
+      }
+
+      50% {
+        transform: translate(0, -100px) rotate(180deg) scale(1);
+      }
+
+      75% {
+        transform: translate(-40px, -50px) rotate(270deg) scale(0.9);
+      }
+    }
+
+    @keyframes float-shape2 {
+
+      0%,
+      100% {
+        transform: translateY(0) scaleY(1) rotate(0deg);
+      }
+
+      25% {
+        transform: translateY(-60px) scaleY(1.2) rotate(45deg);
+      }
+
+      50% {
+        transform: translateY(0) scaleY(1) rotate(90deg);
+      }
+
+      75% {
+        transform: translateY(60px) scaleY(0.8) rotate(135deg);
+      }
+    }
+
+    .container {
+      perspective: 1200px;
+      transform-style: preserve-3d;
+    }
+
+    .right-panel {
+      transform: translateZ(50px);
+      transition: transform 0.3s ease;
+    }
+
+    .right-panel:hover {
+      transform: translateZ(100px) rotateX(2deg) rotateY(-2deg);
+    }
+
+    .form-group input,
+    .form-group select {
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      position: relative;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus {
+      transform: translateY(-2px) scale(1.01);
+      box-shadow: 0 0 20px rgba(79, 70, 229, 0.3);
+    }
+
+    .form-group input.error,
+    .form-group select.error {
+      border-color: #dc2626 !important;
+      animation: shake 0.4s;
+    }
+
+    .form-group input.success {
+      border-color: #16a34a !important;
+    }
+
+    @keyframes shake {
+
+      0%,
+      100% {
+        transform: translateX(0);
+      }
+
+      25% {
+        transform: translateX(-5px);
+      }
+
+      75% {
+        transform: translateX(5px);
+      }
+    }
+
+    .error-message {
+      color: #dc2626;
+      font-size: 0.75rem;
+      margin-top: 0.3rem;
+      display: none;
+      animation: slideIn 0.3s ease;
+    }
+
+    .error-message.show {
+      display: block;
+    }
+
+    @keyframes slideIn {
+      from {
+        opacity: 0;
+        transform: translateY(-5px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .success-message {
+      color: #ffffff;
+      font-size: 0.75rem;
+      margin-top: 0.3rem;
+      display: none;
+      animation: slideIn 0.3s ease;
+    }
+
+    .success-message.show {
+      display: block;
+    }
+
+    button[type="submit"] {
+      perspective: 1000px;
+      transform-style: preserve-3d;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    button[type="submit"]:hover {
+      transform: translateY(-4px) translateZ(20px) rotateX(5deg);
+    }
+
+    button[type="submit"]:active {
+      transform: translateY(0) translateZ(0) rotateX(0deg);
+    }
+
+    .form-group {
+      position: relative;
+      animation: slideInUp 0.5s ease forwards;
+    }
+
+    .form-group:nth-child(1) {
+      animation-delay: 0.1s;
+      opacity: 0;
+    }
+
+    .form-group:nth-child(2) {
+      animation-delay: 0.2s;
+      opacity: 0;
+    }
+
+    .form-group:nth-child(3) {
+      animation-delay: 0.3s;
+      opacity: 0;
+    }
+
+    @keyframes slideInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .left-panel {
+      transform: translateZ(-50px);
+    }
+
+    .password-wrapper {
+      position: relative;
+    }
+
+    .password-wrapper input {
+      padding-right: 40px;
+      width: 100%;
+      box-sizing: border-box;
+    }
+
+    .toggle-password {
+      position: absolute;
+      right: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      cursor: pointer;
+      color: #6b7280;
+      font-size: 1.1rem;
+      transition: color 0.3s ease;
+    }
+
+    .toggle-password:hover {
+      color: #4F46E5;
+    }
+  </style>
+</head>
+
+<body class="main-login">
+
+  <div class="animated-bg">
+    <canvas id="animationCanvas"></canvas>
+  </div>
+
+  <div class="floating-shapes">
+    <div class="shape shape-1"></div>
+    <div class="shape shape-2"></div>
+  </div>
+
+  <div class="container glass">
+
+    <!-- LEFT PANEL -->
+    <div class="left-panel">
+      <span class="tag-chip"
+        style="display:inline-flex;align-items:center;gap:.4rem;background:rgba(232,93,58,.15);border:1px solid rgba(232,93,58,.3);color:#ff7a5a;font-size:.72rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;padding:.3rem .75rem;border-radius:99px;margin-bottom:1.5rem;width:fit-content;">
+        <span style="width:6px;height:6px;border-radius:50%;background:var(--coral);display:inline-block;"></span>
+        Secure Portal
+      </span>
+      <h1>Welcome back to, CertiVault</h1>
+      <p>Sign in to your dashboard and continue managing certificates and users.</p>
+    </div>
+
+    <!-- RIGHT PANEL -->
+    <div class="right-panel">
+      <h2>Sign In</h2>
+      <p class="sub">Enter your credentials to access your account.</p>
+
+      <form id="loginForm">
+        <div class="form-group">
+          <label>Email Address</label>
+          <input type="email" id="email" name="email" placeholder="you@example.com" required>
+          <div class="error-message" id="emailError"></div>
+          <div class="success-message" id="emailSuccess">✓ Email is valid</div>
+        </div>
+
+        <div class="form-group">
+          <label>Password</label>
+          <div class="password-wrapper">
+            <input type="password" id="password" name="password" placeholder="Enter your password" required>
+            <span class="toggle-password" onclick="togglePassword('password')">👁</span>
+          </div>
+          <div class="error-message" id="passwordError"></div>
+          <div class="success-message" id="passwordSuccess">✓ Password entered</div>
+        </div>
+
+        <a href="forgot-password.html" class="forgot-link">Forgot password?</a>
+
+        <button type="submit">Sign in to dashboard →</button>
+
+        <div class="extra">
+          Don't have an account? <a href="registration.html">Register free</a>
+        </div>
+      </form>
+
+      <div id="otpSection" style="display:none;">
+        <input type="text" id="otp" placeholder="Enter OTP">
+        <button class="verify-btn" onclick="verifyOtp()">Verify OTP →</button>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    // Canvas Animation
+    const canvas = document.getElementById('animationCanvas');
+    const ctx = canvas.getContext('2d');
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+
+    resizeCanvas();
+    window.addEventListener('resize', resizeCanvas);
+
+    const particles = [];
+
+    class Particle {
+      constructor(x, y, vx, vy, size, color) {
+        this.x = x;
+        this.y = y;
+        this.vx = vx;
+        this.vy = vy;
+        this.size = size;
+        this.color = color;
+        this.alpha = 0.5;
+      }
+
+      update() {
+        this.x += this.vx;
+        this.y += this.vy;
+
+        if (this.x < 0 || this.x > canvas.width) this.vx *= -1;
+        if (this.y < 0 || this.y > canvas.height) this.vy *= -1;
+
+        this.alpha -= 0.001;
+      }
+
+      draw() {
+        ctx.fillStyle = this.color.replace(')', ', ' + this.alpha + ')').replace('rgb(', 'rgba(');
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+
+    function createParticles() {
+      for (let i = 0; i < 3; i++) {
+        const x = Math.random() * canvas.width;
+        const y = Math.random() * canvas.height;
+        const vx = (Math.random() - 0.5) * 2;
+        const vy = (Math.random() - 0.5) * 2;
+        const size = Math.random() * 3 + 2;
+        const colors = ['rgb(79, 70, 229)', 'rgb(245, 158, 11)', 'rgb(22, 163, 74)'];
+        const color = colors[Math.floor(Math.random() * colors.length)];
+
+        particles.push(new Particle(x, y, vx, vy, size, color));
+      }
+    }
+
+    function drawConnections() {
+      for (let i = 0; i < particles.length; i++) {
+        for (let j = i + 1; j < particles.length; j++) {
+          const dx = particles[i].x - particles[j].x;
+          const dy = particles[i].y - particles[j].y;
+          const distance = Math.sqrt(dx * dx + dy * dy);
+
+          if (distance < 150) {
+            ctx.strokeStyle = 'rgba(79, 70, 229, ' + (0.1 * (1 - distance / 150)) + ')';
+            ctx.lineWidth = 1;
+            ctx.beginPath();
+            ctx.moveTo(particles[i].x, particles[i].y);
+            ctx.lineTo(particles[j].x, particles[j].y);
+            ctx.stroke();
+          }
+        }
+      }
+    }
+
+    function animate() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      if (Math.random() < 0.03) {
+        createParticles();
+      }
+
+      particles.forEach(particle => {
+        particle.update();
+        particle.draw();
+      });
+
+      particles.forEach(p => p.alpha > 0 || particles.splice(particles.indexOf(p), 1));
+
+      drawConnections();
+      requestAnimationFrame(animate);
+    }
+
+    animate();
+
+    // Form Validation
+    const form = document.getElementById('loginForm');
+    const emailInput = document.getElementById('email');
+    const passwordInput = document.getElementById('password');
+
+    function validateEmail(value) {
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      return emailRegex.test(value);
+    }
+
+    function togglePassword(inputId) {
+      const input = document.getElementById(inputId);
+      if (input.type === 'password') {
+        input.type = 'text';
+      } else {
+        input.type = 'password';
+      }
+    }
+
+    function showError(input, message) {
+      const errorElement = document.getElementById(input.id + 'Error');
+      const successElement = document.getElementById(input.id + 'Success');
+
+      input.classList.add('error');
+      input.classList.remove('success');
+      errorElement.textContent = message;
+      errorElement.classList.add('show');
+      if (successElement) successElement.classList.remove('show');
+    }
+
+    function showSuccess(input) {
+      const errorElement = document.getElementById(input.id + 'Error');
+      const successElement = document.getElementById(input.id + 'Success');
+
+      input.classList.remove('error');
+      input.classList.add('success');
+      errorElement.classList.remove('show');
+      if (successElement) successElement.classList.add('show');
+    }
+
+    emailInput.addEventListener('blur', () => {
+      if (!emailInput.value) {
+        showError(emailInput, 'Email is required');
+      } else if (!validateEmail(emailInput.value)) {
+        showError(emailInput, 'Please enter a valid email address');
+      } else {
+        showSuccess(emailInput);
+      }
+    });
+
+    passwordInput.addEventListener('blur', () => {
+      if (!passwordInput.value) {
+        showError(passwordInput, 'Password is required');
+      } else if (passwordInput.value.length < 6) {
+        showError(passwordInput, 'Password must be at least 6 characters');
+      } else {
+        showSuccess(passwordInput);
+      }
+    });
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+
+      const email = emailInput.value;
+      const password = passwordInput.value;
+
+      const response = await fetch("http://localhost:5000/api/auth/login", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({ email, password })
+      });
+
+      const data = await response.json();
+
+      if (response.ok) {
+        alert("OTP sent to your email");
+
+        // Show OTP input UI
+        document.getElementById("otpSection").style.display = "block";
+
+        // Save email temporarily
+        localStorage.setItem("tempEmail", email);
+
+      } else {
+        alert(data.message);
+      }
+    });
+
+    async function verifyOtp() {
+      const otp = document.getElementById("otp").value;
+      const email = localStorage.getItem("tempEmail");
+
+      const response = await fetch("http://localhost:5000/api/auth/verify-otp", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({ email, otp })
+      });
+
+      const data = await response.json();
+
+      if (response.ok) {
+        localStorage.setItem("token", data.token);
+        localStorage.setItem("role", data.role);
+        localStorage.setItem("userId", data.userId);
+        localStorage.setItem("email", email);
+
+        if (data.role === "admin") {
+          window.location.href = "Admin/admin.html";
+        } else if (data.role === "issuer") {
+          window.location.href = "Issuer/issuer-dashboard.html";
+        } else {
+          window.location.href = "User/user-dashboard.html";
+        }
+
+      } else {
+        alert(data.message);
+      }
+    }
+  </script>
+</body>
+
+</html>

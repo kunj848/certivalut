@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+</head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>CertVerify — Home</title>
+
+  <!-- Google Font: Poppins -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root{--bg:#0f172a;--accent:#38bdf8;--muted:#94a3b8;--card:#071226}
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;font-family:'Poppins',system-ui,Arial}
+    body{background:var(--bg);color:#e6eef8;-webkit-font-smoothing:antialiased}
+
+    /* Layout container */
+    .container{max-width:1100px;margin:32px auto;padding:20px}
+
+    /* Navbar */
+    header{position:fixed;top:12px;left:0;right:0;display:flex;justify-content:center;pointer-events:none}
+    .nav-inner{width:100%;max-width:1100px;display:flex;justify-content:space-between;align-items:center;padding:14px 20px;background:rgba(4,10,18,0.36);border-radius:12px;backdrop-filter:blur(10px);border-bottom:1px solid rgba(56,189,248,0.06);box-shadow:0 8px 30px rgba(56,189,248,0.03);pointer-events:auto}
+    .brand{display:flex;gap:12px;align-items:center}
+    .logo{width:48px;height:48;border-radius:12px;background:linear-gradient(135deg,#7c3aed,var(--accent));display:flex;align-items:center;justify-content:center;font-weight:800;color:#021426;box-shadow:0 8px 30px rgba(124,58,237,0.08)}
+    .brand .title{font-weight:700}
+    .brand .tag{font-size:12px;color:var(--muted)}
+
+    .nav-actions{display:flex;gap:10px}
+    a.btn{display:inline-block;padding:8px 14px;border-radius:10px;text-decoration:none;font-weight:700}
+    a.login{background:transparent;border:1px solid rgba(255,255,255,0.06);color:var(--accent)}
+    a.start{background:var(--accent);color:#02202a}
+    a.btn:hover{transform:translateY(-3px);transition:all .18s ease}
+
+    /* Hero */
+    .hero-wrap{min-height:74vh;display:flex;align-items:center;justify-content:center;padding-top:92px}
+    .hero{width:100%;display:flex;gap:36px;align-items:center}
+    .hero-card{flex:1;max-width:880px;padding:54px;border-radius:18px;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));box-shadow:0 20px 70px rgba(2,6,23,0.75);position:relative;overflow:hidden;border:1px solid rgba(255,255,255,0.03)}
+    .hero-card::before{content:'';position:absolute;right:-160px;top:-120px;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle at 30% 30%, rgba(56,189,248,0.12), transparent 18%), radial-gradient(circle at 70% 70%, rgba(124,58,237,0.1), transparent 28%);filter:blur(36px);opacity:.95;pointer-events:none}
+    .hero-card::after{content:'';position:absolute;left:-200px;bottom:-140px;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle at 40% 40%, rgba(99,102,241,0.06), transparent 18%), radial-gradient(circle at 60% 60%, rgba(34,197,94,0.04), transparent 28%);filter:blur(36px);opacity:.9;pointer-events:none}
+    h1{font-size:44px;margin:0 0 10px;letter-spacing:-0.4px;opacity:0;transform:translateY(12px);animation:fadeInUp .9s ease forwards}
+    h1 span{color:var(--accent)}
+    .lead{color:var(--muted);margin-bottom:18px;font-size:15px}
+    .cta-row{display:flex;gap:12px;align-items:center}
+    .cta{padding:12px 18px;border-radius:12px;background:linear-gradient(90deg,#7c3aed,var(--accent));color:#021426;text-decoration:none;font-weight:700;box-shadow:0 8px 30px rgba(59,130,246,0.08)}
+    .secondary{padding:10px 14px;border-radius:10px;border:1px solid rgba(255,255,255,0.04);color:var(--muted);text-decoration:none;background:transparent}
+    .cta:hover{box-shadow:0 24px 80px rgba(56,189,248,0.2);transform:translateY(-4px);transition:all .22s cubic-bezier(.2,.9,.3,1)}
+    .secondary:hover{transform:translateY(-3px);transition:all .18s}
+
+    /* Features */
+    .features{display:flex;gap:18px;margin-top:32px}
+    .card{flex:1;padding:22px;border-radius:14px;background:linear-gradient(135deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));border:1px solid rgba(255,255,255,0.02);transition:all .28s;box-shadow:0 10px 34px rgba(2,6,23,0.45);display:flex;flex-direction:column;gap:12px;align-items:flex-start}
+    .card .icon{width:52px;height:52px;border-radius:12px;display:flex;align-items:center;justify-content:center;margin-bottom:6px;box-shadow:0 8px 30px rgba(2,6,23,0.32)}
+    .card:hover{transform:translateY(-12px);box-shadow:0 36px 90px rgba(56,189,248,0.14);border-color:rgba(56,189,248,0.16)}
+    .card h3{margin:0 0 8px}
+    .card p{margin:0;color:var(--muted);font-size:14px}
+
+    /* gradients per card */
+    .card.secure .icon{background:linear-gradient(135deg,#7c3aed,#38bdf8);}
+    .card.fast .icon{background:linear-gradient(135deg,#06b6d4,#60a5fa);}
+    .card.reliable .icon{background:linear-gradient(135deg,#34d399,#7c3aed);}
+
+    /* heading fade-in */
+    @keyframes fadeInUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+
+    /* Footer */
+    footer{margin-top:28px;text-align:center;color:var(--muted);font-size:13px;padding-bottom:40px}
+
+    @media (max-width:860px){.hero{flex-direction:column}.features{flex-direction:column}}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="nav-inner">
+        <div class="brand">
+          <div class="logo">CV</div>
+          <div>
+            <div class="title">CertVerify</div>
+            <div class="tag">Certificate authenticity checker</div>
+          </div>
+        </div>
+
+        <div class="nav-actions">
+          <a href="login.html" class="btn login">Login</a>
+          <a href="registration.html" class="btn start">Get Started</a>
+        </div>
+      </div>
+    </header>
+
+    <section class="hero-wrap">
+      <div class="hero-card">
+        <div class="hero">
+          <div>
+            <h1>Verify certificates — <span>fast</span> & secure</h1>
+            <p class="lead">Quickly confirm authenticity by certificate ID or upload. No complex setup — instant verification for recipients and institutions.</p>
+
+            <div class="cta-row">
+              <a href="registration.html" class="cta">Get Started</a>
+              <a href="login.html" class="secondary">Login</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="features" style="margin-top:28px">
+          <div class="card secure">
+            <div class="icon" aria-hidden>
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 1L3 5v6c0 5 3.8 9.7 9 11 5.2-1.3 9-6 9-11V5l-9-4z" fill="rgba(255,255,255,0.18)"/><path d="M9 12l2 2 4-4" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            <h3>Secure</h3>
+            <p>Tamper-evident verification using cryptographic checks.</p>
+          </div>
+          <div class="card fast">
+            <div class="icon" aria-hidden>
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M3 12h3l3-9 4 18 3-9h4" stroke="rgba(255,255,255,0.9)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            <h3>Fast</h3>
+            <p>Get verification results in seconds.</p>
+          </div>
+          <div class="card reliable">
+            <div class="icon" aria-hidden>
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="9" fill="rgba(255,255,255,0.08)"/><path d="M7 12l2 2 4-4" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            <h3>Reliable</h3>
+            <p>Consistent results and clear status for every check.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer>© 2026 CertVerify</footer>
+  </div>
+</body>
+</html>
